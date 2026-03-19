@@ -19,7 +19,7 @@ body {
     background-color: var(--bg-deep-space);
     color: var(--text-main);
     font-family: var(--font-family);
-    overflow: hidden; /* Prevent scrolling in space */
+    overflow: hidden;
     height: 100vh;
     width: 100vw;
 }
@@ -52,7 +52,7 @@ body {
     width: 1px;
     height: 1px;
     background: transparent;
-    box-shadow: 1744px 122px #FFF , 134px 1321px #FFF , 43px 147px #FFF , 1142px 1424px #FFF; /* Simplified for now, will generate better ones in JS or more CSS */
+    box-shadow: 1744px 122px #FFF , 134px 1321px #FFF , 43px 147px #FFF ,1142px 1424px #FFF;
     animation: animStar 50s linear infinite;
 }
 
@@ -67,8 +67,8 @@ body {
 }
 
 @keyframes animStar {
-  from { transform: translateY(0px); }
-  to   { transform: translateY(-2000px); }
+    from { transform: translateY(0px);}
+    to   { transform: translateY(-2000px);}
 }
 
 /* --- Quiz Specifics --- */
@@ -132,11 +132,11 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(10px);}
+    to   { opacity: 1; transform: translateY(0);}
 }
 
-.text-center { text-align: center; }
+.text-center {  text-align: center;}
 
 /* Stats Cards */
 .stats-grid {
@@ -213,7 +213,7 @@ header p {
 
 .floating-object .icon {
     font-size: 4rem;
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
     transition: filter 0.3s ease;
 }
 
@@ -237,24 +237,24 @@ header p {
 
 /* Positions */
 #obj-quiz { top: 20%; left: 20%; animation: float 6s ease-in-out infinite; }
-#obj-explainer { top: 30%; right: 20%; animation: float 8s ease-in-out infinite reverse; }
-#obj-timer { bottom: 25%; left: 25%; animation: float 7s ease-in-out infinite 1s; }
-#obj-tracker { bottom: 20%; right: 25%; animation: float 9s ease-in-out infinite 0.5s; }
+#obj-explainer { top: 30%; right: 20%; animation: float 8s ease-in-out infinite reverse;}
+#obj-timer { bottom: 25%; left: 25%; animation: float 7s ease-in-out infinite 1s;}
+#obj-tracker { bottom: 20%; right: 25%; animation: float 9s ease-in-out infinite 0.5s;}
 
 @keyframes float {
-    0% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-30px) rotate(10deg); }
-    100% { transform: translateY(0px) rotate(0deg); }
+    0% { transform: translateY(0px) rotate(0deg);}
+    50% { transform: translateY(-30px) rotate(10deg);}
+    100% { transform: translateY(0px) rotate(0deg);}
 }
 
 /* --- Modal & Cards --- */
-#modal-overlay {
+#modal-overlay{
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0,0,0,0.7);
     backdrop-filter: blur(8px);
     display: flex;
     justify-content: center;
@@ -264,6 +264,7 @@ header p {
     transition: opacity 0.3s ease;
 }
 
+/* ✅ IMPORTANT FIX (cross hide) */
 #modal-overlay.hidden {
     opacity: 0;
     pointer-events: none;
@@ -278,7 +279,7 @@ header p {
     width: 90%;
     max-width: 600px;
     position: relative;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
 }
 
 .close-btn {
@@ -291,63 +292,17 @@ header p {
     font-size: 2rem;
     cursor: pointer;
     opacity: 0.5;
-    transition: opacity 0.2s;
 }
 
 .close-btn:hover {
     opacity: 1;
 }
 
-/* --- Features Styling --- */
-.feature-container h2 {
-    margin-bottom: 1.5rem;
-    font-size: 2rem;
-    color: var(--accent-blue);
-}
-
-.search-group {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-input[type="text"] {
-    flex-grow: 1;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    padding: 0.8rem 1.2rem;
-    border-radius: 12px;
-    color: white;
-    font-family: inherit;
-    outline: none;
-}
-
-input[type="text"]:focus {
-    border-color: var(--accent-blue);
-}
-
-button.primary {
-    background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
-    border: none;
-    color: white;
-    padding: 0.8rem 1.5rem;
-    border-radius: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-button.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
-}
-
-/* --- Footer Stats --- */
+/* Footer */
 footer {
     width: 100%;
     display: flex;
     justify-content: center;
-    z-index: 10;
 }
 
 .stats-mini {
@@ -357,7 +312,6 @@ footer {
     border-radius: 50px;
     display: flex;
     gap: 2rem;
-    font-size: 0.9rem;
 }
 
 .stats-mini b {
@@ -366,8 +320,8 @@ footer {
 
 /* Responsive */
 @media (max-width: 768px) {
-    header h1 { font-size: 2rem; }
-    .floating-object .icon { font-size: 3rem; }
-    #obj-quiz { left: 10%; }
-    #obj-explainer { right: 10%; }
+    header h1 { font-size: 2rem}
+    .floating-object .icon { font-size: 3rem;}
+    #obj-quiz { left: 10%;}
+    #obj-explainer { right:10%;}
 }
